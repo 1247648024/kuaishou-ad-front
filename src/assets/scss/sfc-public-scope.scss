@@ -1,0 +1,131 @@
+@forward "global" as g-*;
+@use './global';
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:meta';
+$main-context-padding-horizontal-size: 40px;
+$main-context-padding-vertical-size: 25px;
+
+$normal-text-font-size: 13px;
+$small-text-font: 12px;
+@mixin default-text-font{
+  font-size: $normal-text-font-size;
+}
+@mixin default-text-font-plus1{
+  font-size: $normal-text-font-size + 1px;
+}
+@mixin small-text-font{
+  font-size: $small-text-font;
+}
+//主页操作卡片的宽度
+$workspace-menu-card--width:310px;
+
+//主页的左侧区域的padding尺寸信息
+$left-sidebar--width: 200px;
+$left-sidebar-padding-left: 16px;
+$left-sidebar-padding-right: 16px;
+$left-sidebar-padding-top: $main-context-padding-vertical-size;
+$left-sidebar-padding-bottom: $main-context-padding-vertical-size;
+$left-sidebar-padding:$left-sidebar-padding-top $left-sidebar-padding-right  $left-sidebar-padding-bottom $left-sidebar-padding-left;
+
+//scrollbar
+$scroll-bar-width:14px;
+
+//dynamicTab container的padding
+$action-panel-boundary: 10px;
+
+//proDoc页面
+$editor-header-mini-height: 55px;
+$editor-header-height: 101px;
+$page-content-padding-top: $editor-header-height;
+
+//
+$screen-width-level-normal-pc: 1600px;
+$screen-width-level-laptops: 1200px;
+//commonPage 共用的一些模板
+@mixin desc-title-pattern{
+  .desc-title{
+    font-weight: 700;
+    line-height: 24px;
+    color: #4B4B4B;
+    @media screen and (max-width: $screen-width-level-normal-pc) {
+      font-size: $normal-text-font-size;
+    }
+    @media screen and (min-width: $screen-width-level-normal-pc) {
+      font-size: 16px;
+    }
+  }
+}
+
+
+
+@mixin set-padding($padding-map, $inclusions...){
+  @each $inclusion in $inclusions {
+    $padding-value: map.get($padding-map, $inclusion);
+    @if not $padding-value{
+      @error 'invalid inclusion : #{$inclusion}';
+    }
+    padding-#{$inclusion}: $padding-value !important;
+  }
+}
+
+//用来修改el-dialog内部header footer default区域的padding
+@mixin set-dialog-padding($padding-map){
+  .el-dialog__header,.el-dialog__body,.el-dialog__footer{
+    @include set-padding($padding-map,'right', 'left');
+  }
+  .el-dialog__headerbtn{
+    top: map.get($padding-map, 'top') !important;
+    right: map.get($padding-map, 'right') !important;
+  }
+  .el-dialog__header{
+      @include set-padding($padding-map, 'top');
+  }
+
+  .el-dialog__footer{
+    @include set-padding($padding-map, 'bottom');
+  }
+}
+
+//AI写作的model模块相关
+$rect-with: 30px;
+$rect-height: 30px;
+@mixin rect-shape {
+  width: $rect-with;
+  height: $rect-height;
+  box-sizing: border-box;
+  border-radius: 3px;
+}
+$rect-margin: 8px;
+
+//el-table的布局覆盖
+@mixin flexible-el-table($use-scoped:true){
+  @include global.column-flex;
+  @if $use-scoped{
+    ::v-deep{
+      @include fet-temp;
+    }
+  }@else {
+    @include fet-temp;
+  }
+}
+@mixin fet-temp{
+  .el-table__header-wrapper{
+    flex:none;
+  }
+  .el-table__body-wrapper[class]{
+    flex: 1;
+    overflow-x: scroll;
+    min-height: 500px;
+    height: 500px;
+    max-height: 500px;
+    overflow-y: scroll;
+  }
+}
+
+
+@mixin column-not-primary{
+  .column-not-primary{
+    color: rgba(65,70,75,0.6);
+  }
+}

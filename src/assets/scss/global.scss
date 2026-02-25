@@ -1,0 +1,93 @@
+@use "sass:list" as l;
+// color
+$theme-background-color:#f8f8f800;
+$general-border-color: #EEEEEE;
+
+$normal-text-gray: #8E8E8E;
+//用尾部的动物名称来标识颜色的深浅 体型越大的动物颜色更深
+$gray-light-dog:#FAFAFA;
+$gray-light-deer:#F5F5F5;
+$gray-light-donkey:#E1E1E1;
+$gray-light-horse: #CACACA;
+
+$normal-text-black:#4b4b4b;
+
+$primary-blue:#3B82F6;
+$blue-light-dog:#F1F8FF;
+$blue-light-donkey:#93C8FF;
+$blue-light-horse:#4BA1FF;
+
+$primary-red: #F64C4C;
+$normal-text-blue:#E4F2FF;
+//pattern
+@mixin general-border($direction:null){
+  $valid-directions: ("top", "left", "bottom", "right");
+  $border-full-style: 1px solid $general-border-color;
+  @if $direction == null {
+    border:$border-full-style;
+  }@else if l.index($valid-directions,$direction){
+    border-#{$direction}: $border-full-style;
+  }@else {
+    @error "expect following valid direction parameters: #{$valid-directions}";
+  }
+}
+
+@mixin normal-text-style($fs:14px){
+  font-size: $fs;
+  color: $normal-text-black;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: left;
+}
+
+@mixin column-flex{
+  display: flex;
+  flex-flow: column;
+}
+
+@mixin flex-center{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin multi-row-text-ellipse($row-count) {
+  @if $row-count < 0 {
+    @error 'not allow negative value.';
+  }
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $row-count;
+  overflow: hidden;
+}
+
+@mixin single-row-text-ellipse{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin absolute-position-center($width:fit-content, $height:fit-content){
+  position: absolute;
+  height: $height;
+  width: $width;
+  margin: auto;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+@mixin hover-darken-background($selector:null, $background-color: $gray-light-dog){
+  @if $selector {
+    #{$selector}:hover &{
+      background-color: $background-color;
+    }
+  }@else {
+    &:hover{
+      background-color: $background-color;
+    }
+  }
+}
+
